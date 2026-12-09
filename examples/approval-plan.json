@@ -1,0 +1,27 @@
+{
+  "title": "业务审批示例",
+  "purpose": "Locate the complete-application handoff and the return path for missing material. This is a fictional procedure.",
+  "sources": [
+    {"id": "S1", "text": "发起岗提交申请，受理岗核对材料。"},
+    {"id": "S2", "text": "材料齐全时，受理岗将申请交复核岗。材料缺项时，受理岗退回缺项清单，发起岗补齐后重新提交。"},
+    {"id": "S3", "text": "复核岗复核并登记，流程结束。"}
+  ],
+  "page": {"width": 900, "height": 400},
+  "groups": [
+    {"id": "applicant", "label": "发起岗", "x": 16, "y": 16, "width": 232, "height": 358},
+    {"id": "intake", "label": "受理岗", "x": 334, "y": 16, "width": 232, "height": 358},
+    {"id": "review", "label": "复核岗", "x": 652, "y": 16, "width": 232, "height": 358}
+  ],
+  "nodes": [
+    {"id": "N1", "label": "提交申请", "group": "applicant", "shape": "box", "x": 42, "y": 109, "width": 148, "height": 58, "evidence": "S1"},
+    {"id": "N2", "label": "材料齐全？", "group": "intake", "shape": "decision", "x": 37, "y": 89, "width": 158, "height": 98, "evidence": "S1, S2"},
+    {"id": "N3", "label": "补齐材料", "group": "applicant", "shape": "box", "x": 42, "y": 268, "width": 148, "height": 58, "evidence": "S2"},
+    {"id": "N4", "label": "复核并登记", "group": "review", "shape": "box", "x": 42, "y": 109, "width": 148, "height": 58, "evidence": "S3"}
+  ],
+  "edges": [
+    {"id": "E12", "source": "N1", "target": "N2", "label": "申请材料", "kind": "handoff", "exit": "right", "entry": "left", "label_offset": [0, -13], "evidence": "S1"},
+    {"id": "E24", "source": "N2", "target": "N4", "label": "齐全", "kind": "handoff", "exit": "right", "entry": "left", "label_offset": [0, -13], "evidence": "S2"},
+    {"id": "E23", "source": "N2", "target": "N3", "label": "缺项，退回清单", "kind": "feedback", "exit": "bottom", "entry": "right", "via": [[450, 313]], "label_position": 0.42, "label_offset": [0, -13], "evidence": "S2"},
+    {"id": "E31", "source": "N3", "target": "N1", "label": "重新提交", "kind": "feedback", "exit": "top", "entry": "bottom", "label_offset": [39, 0], "evidence": "S2"}
+  ]
+}

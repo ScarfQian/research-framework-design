@@ -1,0 +1,23 @@
+{
+  "title": "One baseline, two analyses",
+  "purpose": "A fictional study design showing how two chapters use the same site baseline and only one produces the input to a later chapter.",
+  "sources": [
+    {"id": "S1", "text": "Section 2 defines each site's winter baseline as its median daily streamflow during the reference winter, in cubic metres per second."},
+    {"id": "S2", "text": "Section 3 compares observed summer flow with the same site's winter baseline to describe seasonal departures."},
+    {"id": "S3", "text": "Section 4 divides projected flow in each scenario by the site's winter baseline to obtain a dimensionless flow ratio."},
+    {"id": "S4", "text": "Section 5 applies predefined ratio thresholds to the section 4 projections to assign monitoring tiers. The study is at the design stage."}
+  ],
+  "page": {"width": 1120, "height": 405},
+  "nodes": [
+    {"id": "Q", "label": "How do observed and projected flows compare with each site's winter baseline?", "shape": "note", "x": 25, "y": 16, "width": 1050, "height": 52, "evidence": "S1–S4, study question reconstructed from the design"},
+    {"id": "B", "label": "§2  Site winter baseline", "x": 25, "y": 190, "width": 220, "height": 72, "evidence": "S1, median daily streamflow in m³/s"},
+    {"id": "O", "label": "§3  Observed seasonal departures", "x": 420, "y": 105, "width": 235, "height": 70, "evidence": "S2, descriptive comparison"},
+    {"id": "R", "label": "§4  Scenario flow ratios", "x": 420, "y": 266, "width": 235, "height": 70, "evidence": "S3, projected flow divided by the site baseline"},
+    {"id": "T", "label": "§5  Assign monitoring tiers", "x": 850, "y": 266, "width": 225, "height": 70, "evidence": "S4, thresholds applied to the dimensionless ratio"}
+  ],
+  "edges": [
+    {"id": "BO", "source": "B", "target": "O", "label": "Reference flow (m³/s)", "kind": "handoff", "exit": "top", "entry": "left", "via": [[135, 140]], "label_position": 0.35, "label_offset": [0, -13], "evidence": "S1, S2"},
+    {"id": "BR", "source": "B", "target": "R", "label": "Denominator (m³/s)", "kind": "handoff", "exit": "bottom", "entry": "left", "via": [[135, 301]], "label_position": 0.35, "label_offset": [0, -13], "evidence": "S1, S3"},
+    {"id": "RT", "source": "R", "target": "T", "label": "Scenario ratio (unitless)", "kind": "handoff", "exit": "right", "entry": "left", "label_offset": [0, -13], "evidence": "S3, S4"}
+  ]
+}

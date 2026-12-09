@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Framework Design"
+  short_description: "Turn source evidence into editable framework diagrams"
+  default_prompt: "Use $research-framework-design to extract the key relationships from this material and design an editable framework diagram."
